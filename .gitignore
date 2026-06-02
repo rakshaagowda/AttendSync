@@ -1,0 +1,17 @@
+# Node dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Local databases / development files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendSync - RFID Attendance Dashboard</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-mode">
+
+  <div class="background-decor">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <header class="app-header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+      <div class="logo-text">
+        <h1>AttendSync</h1>
+        <span>Raspberry Pi RFID Tracker</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="live-indicator connected" id="liveIndicator">
+        <span class="pulse-dot"></span>
+        <span class="indicator-text">Live Connection Active</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    
+    <!-- LEFT PANEL: Active Session & RFID Simulator Card -->
+    <div class="side-panel">
+      
+      <!-- Session Status Card -->
+      <section class="card status-card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-chalkboard-user"></i> Active Session</h2>
+          <span class="badge inactive" id="sessionBadge">Closed</span>
+        </div>
+        <div class="session-info">
+          <div class="session-field" id="subjectField">
+            <span class="label">Subject</span>
+            <span class="value empty-state">No Active Lecture</span>
+          </div>
+          <div class="session-field" id="instructorField">
+            <span class="label">Instructor</span>
+            <span class="value empty-state">Waiting for Faculty Scan</span>
+          </div>
+          <div class="session-field" id="startTimeField">
+            <span class="label">Started At</span>
+            <span class="value empty-state">--:--:--</span>
+          </div>
+        </div>
+        <div class="session-actions">
+          <button id="resetSessionBtn" class="btn btn-secondary" disabled>
+            <i class="fa-solid fa-lock"></i> Close Session
+          </button>
+          <button id="clearLogsBtn" class="btn btn-danger">
+            <i class="fa-solid fa-trash-can"></i> Clear Logs
+          </button>
+        </div>
+      </section>
+
+      <!-- RFID Simulator Deck -->
+      <section class="card simulator-card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-id-card"></i> RFID Simulator</h2>
+          <span class="pulse-dot-cyan"></span>
+        </div>
+        
+        <div class="simulator-layout">
+          <div class="rfid-deck">
+            <h3>Faculty Card</h3>
+            <button class="sim-card sim-faculty" data-uid="8AB3C4D5" data-name="Dr. Enzo Ferrari">
+              <div class="sim-card-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="sim-card-details">
+                <span class="sim-name">Dr. Enzo Ferrari</span>
+                <span class="sim-role">Faculty • Race Eng 101</span>
+                <span class="sim-uid">UID: 8AB3C4D5</span>
+              </div>
+            </button>
+
+            <h3>Student Cards</h3>
+            <div class="student-deck">
+              <button class="sim-card sim-student" data-uid="11223344" data-name="Lewis Hamilton">
+                <div class="sim-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="sim-card-details">
+                  <span class="sim-name">Lewis Hamilton</span>
+                  <span class="sim-uid">UID: 11223344</span>
+                </div>
+              </button>
+              
+              <button class="sim-card sim-student" data-uid="55667788" data-name="Max Verstappen">
+                <div class="sim-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="sim-card-details">
+                  <span class="sim-name">Max Verstappen</span>
+                  <span class="sim-uid">UID: 55667788</span>
+                </div>
+              </button>
+              
+              <button class="sim-card sim-student" data-uid="99AABBCC" data-name="Charles Leclerc">
+                <div class="sim-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="sim-card-details">
+                  <span class="sim-name">Charles Leclerc</span>
+                  <span class="sim-uid">UID: 99AABBCC</span>
+                </div>
+              </button>
+              
+              <button class="sim-card sim-student" data-uid="12345678" data-name="Lando Norris">
+                <div class="sim-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="sim-card-details">
+                  <span class="sim-name">Lando Norris</span>
+                  <span class="sim-uid">UID: 12345678</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT PANEL: Stats Row & Live Table Ledger -->
+    <div class="main-panel">
+      
+      <!-- Stats widgets row -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-id-badge"></i></div>
+          <div class="stat-details">
+            <span class="stat-number" id="statsTotalScans">0</span>
+            <span class="stat-label">Total Logs</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-details">
+            <span class="stat-number" id="statsStudents">0</span>
+            <span class="stat-label">Students Present</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+          <div class="stat-details">
+            <span class="stat-number" id="statsFaculty">0</span>
+            <span class="stat-label">Faculty Present</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ledger Table -->
+      <section class="card log-card">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-list-check"></i> Live Attendance Ledger</h2>
+          <span class="connection-status" id="dbLogCount">0 Entries Recorded</span>
+        </div>
+        
+        <div class="table-container">
+          <table class="logs-table" id="logsTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>RFID UID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Subject/Course</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr class="placeholder-row" id="noLogsPlaceholder">
+                <td colspan="6">
+                  <div class="table-empty">
+                    <i class="fa-solid fa-box-open"></i>
+                    <p>No scans recorded yet. Tap a card in the simulator to begin.</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>AttendSync Dashboard. Built using HTML, Vanilla CSS, and JavaScript. No external dependencies.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
